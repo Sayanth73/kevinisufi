@@ -1,0 +1,431 @@
+---
+// Header.astro — Sticky navigation for KI Peinture SARL
+---
+
+<header class="header" id="header">
+  <div class="header__container">
+    <a href="/" class="header__logo">
+      <img
+        src="/images/logo/ki-peinture-logo.svg"
+        alt="KI Peinture SARL"
+        width="140"
+        height="123"
+      />
+    </a>
+
+    <nav class="header__nav" id="nav">
+      <ul class="header__links">
+        <li style="--i:0"><a href="#services">Services</a></li>
+        <li style="--i:1"><a href="#realisations">Realisations</a></li>
+        <li style="--i:2"><a href="#a-propos">A propos</a></li>
+        <li style="--i:3"><a href="#temoignages">Temoignages</a></li>
+        <li style="--i:4"><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="header__cta">Demander un devis</a>
+    </nav>
+
+    <button
+      class="header__burger"
+      id="burger"
+      aria-label="Menu"
+      aria-expanded="false"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Sentinel div for IntersectionObserver scroll detection -->
+<div id="header-sentinel" style="position:absolute;top:0;height:1px;width:100%;pointer-events:none;"></div>
+
+<style>
+  /* =========================================================
+     HEADER — Base
+     ========================================================= */
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 0;
+    background: transparent;
+    transition:
+      background-color 300ms ease,
+      box-shadow 300ms ease,
+      padding 300ms ease;
+  }
+
+  /* =========================================================
+     HEADER — Scrolled state
+     ========================================================= */
+  .header.header--scrolled {
+    background-color: #fdfbf8;
+    box-shadow: 0 2px 20px rgba(22, 32, 55, 0.08);
+    padding: 14px 0;
+  }
+
+  /* Logo filter: white on hero, normal when scrolled */
+  .header__logo img {
+    transition: filter 300ms ease;
+    filter: brightness(0) invert(1);
+  }
+
+  .header.header--scrolled .header__logo img {
+    filter: none;
+  }
+
+  /* Link colors swap on scroll */
+  .header__links a {
+    color: #fff;
+    transition: color 300ms ease;
+  }
+
+  .header.header--scrolled .header__links a {
+    color: #162037;
+  }
+
+  /* Burger bar colors */
+  .header__burger span {
+    background: #fff;
+    transition:
+      transform 300ms ease,
+      opacity 200ms ease,
+      background-color 300ms ease;
+  }
+
+  .header.header--scrolled .header__burger span {
+    background: #162037;
+  }
+
+  /* =========================================================
+     CONTAINER
+     ========================================================= */
+  .header__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* =========================================================
+     LOGO
+     ========================================================= */
+  .header__logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+  }
+
+  .header__logo img {
+    width: 140px;
+    height: auto;
+    display: block;
+  }
+
+  /* =========================================================
+     NAV — Desktop
+     ========================================================= */
+  .header__nav {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .header__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .header__links a {
+    font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 4px;
+  }
+
+  /* Gold underline hover — slides in from left */
+  .header__links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #d6c09e;
+    transition: width 300ms ease;
+  }
+
+  .header__links a:hover::after,
+  .header__links a:focus-visible::after {
+    width: 100%;
+  }
+
+  /* =========================================================
+     CTA BUTTON
+     ========================================================= */
+  .header__cta {
+    font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #162037;
+    background: #d6c09e;
+    padding: 10px 24px;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+    transition:
+      background-color 300ms ease,
+      transform 150ms ease,
+      box-shadow 300ms ease;
+    white-space: nowrap;
+  }
+
+  .header__cta:hover,
+  .header__cta:focus-visible {
+    background: #c4ab84;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(214, 192, 158, 0.35);
+  }
+
+  .header__cta:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  /* =========================================================
+     BURGER — hidden on desktop
+     ========================================================= */
+  .header__burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+  }
+
+  .header__burger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    transform-origin: center;
+  }
+
+  /* Burger → X animation */
+  .header.header--open .header__burger span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .header.header--open .header__burger span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  .header.header--open .header__burger span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* When mobile menu is open, burger bars are always white */
+  .header.header--open .header__burger span {
+    background: #fff;
+  }
+
+  /* =========================================================
+     MOBILE — below 768px
+     ========================================================= */
+  @media (max-width: 768px) {
+    .header__burger {
+      display: flex;
+    }
+
+    .header__nav {
+      position: fixed;
+      inset: 0;
+      background: #162037;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 400ms ease,
+        visibility 400ms ease;
+      z-index: 5;
+    }
+
+    .header.header--open .header__nav {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .header__links {
+      flex-direction: column;
+      gap: 0;
+      text-align: center;
+    }
+
+    .header__links li {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 400ms ease,
+        transform 400ms ease;
+      /* Stagger delay set via custom property --i */
+      transition-delay: calc(var(--i, 0) * 80ms);
+    }
+
+    .header.header--open .header__links li {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: calc(150ms + var(--i, 0) * 80ms);
+    }
+
+    .header__links a {
+      color: #fff !important;
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      display: block;
+      padding: 14px 0;
+    }
+
+    .header__links a::after {
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .header__links a:hover::after,
+    .header__links a:focus-visible::after {
+      width: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* CTA in mobile menu */
+    .header__cta {
+      margin-top: 32px;
+      font-size: 1rem;
+      padding: 14px 36px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 400ms ease,
+        transform 400ms ease,
+        background-color 300ms ease,
+        box-shadow 300ms ease;
+      transition-delay: 0ms;
+    }
+
+    .header.header--open .header__cta {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: calc(150ms + 5 * 80ms);
+    }
+  }
+
+  /* =========================================================
+     DESKTOP — above 768px
+     ========================================================= */
+  @media (min-width: 769px) {
+    .header__links li {
+      opacity: 1;
+      transform: none;
+    }
+
+    .header__cta {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* =========================================================
+     FOCUS VISIBLE — accessibility
+     ========================================================= */
+  .header__links a:focus-visible,
+  .header__cta:focus-visible,
+  .header__burger:focus-visible {
+    outline: 2px solid #d6c09e;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+</style>
+
+<script>
+  // =========================================================
+  // Scroll detection via IntersectionObserver
+  // =========================================================
+  const header = document.getElementById('header');
+  const sentinel = document.getElementById('header-sentinel');
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+
+  if (header && sentinel) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        header.classList.toggle('header--scrolled', !entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
+    observer.observe(sentinel);
+  }
+
+  // =========================================================
+  // Mobile menu toggle
+  // =========================================================
+  if (burger && header) {
+    burger.addEventListener('click', () => {
+      const isOpen = header.classList.toggle('header--open');
+      burger.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+  }
+
+  // =========================================================
+  // Close mobile menu when any nav link is clicked
+  // =========================================================
+  if (nav && header && burger) {
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        header.classList.remove('header--open');
+        burger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
+  // =========================================================
+  // Close mobile menu on Escape key
+  // =========================================================
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header?.classList.contains('header--open')) {
+      header.classList.remove('header--open');
+      burger?.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      burger?.focus();
+    }
+  });
+</script>

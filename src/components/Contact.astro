@@ -1,0 +1,511 @@
+---
+const serviceOptions = [
+  "Peinture interieure",
+  "Peinture exterieure",
+  "Decoration murale",
+  "Revetements muraux et sols",
+  "Pose de papier peint",
+  "Enduits et crepis",
+  "Autre",
+];
+---
+
+<section class="contact" id="contact">
+  <div class="contact__container">
+    <div class="contact__header reveal">
+      <span class="contact__eyebrow">Parlons de votre projet</span>
+      <h2 class="contact__title">Contactez-nous</h2>
+    </div>
+
+    <div class="contact__grid">
+      <!-- ===================== FORM COLUMN ===================== -->
+      <div class="contact__form-col reveal">
+        <form class="contact__form" method="POST" action="#">
+          <div class="contact__field">
+            <label class="contact__label" for="contact-name">Nom</label>
+            <input
+              class="contact__input"
+              type="text"
+              id="contact-name"
+              name="name"
+              placeholder="Votre nom complet"
+              required
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="contact__field">
+            <label class="contact__label" for="contact-email">Email</label>
+            <input
+              class="contact__input"
+              type="email"
+              id="contact-email"
+              name="email"
+              placeholder="votre@email.ch"
+              required
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="contact__field">
+            <label class="contact__label" for="contact-phone">Telephone</label>
+            <input
+              class="contact__input"
+              type="tel"
+              id="contact-phone"
+              name="phone"
+              placeholder="+41 XX XXX XX XX"
+              autocomplete="tel"
+            />
+          </div>
+
+          <div class="contact__field">
+            <label class="contact__label" for="contact-service">Type de service</label>
+            <div class="contact__select-wrapper">
+              <select
+                class="contact__input contact__select"
+                id="contact-service"
+                name="service"
+                required
+              >
+                <option value="" disabled selected>Selectionnez un service</option>
+                {serviceOptions.map((s) => (
+                  <option value={s}>{s}</option>
+                ))}
+              </select>
+              <svg class="contact__select-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="contact__field">
+            <label class="contact__label" for="contact-message">Message</label>
+            <textarea
+              class="contact__input contact__textarea"
+              id="contact-message"
+              name="message"
+              rows="5"
+              placeholder="Decrivez votre projet..."
+              required
+            ></textarea>
+          </div>
+
+          <button class="contact__submit" type="submit">
+            Envoyer le message
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
+            </svg>
+          </button>
+
+          <p class="contact__note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Nous vous repondrons dans les 24 heures
+          </p>
+        </form>
+      </div>
+
+      <!-- ===================== INFO COLUMN ===================== -->
+      <div class="contact__info-col reveal">
+        <div class="contact__info-list">
+          <!-- Phone -->
+          <div class="contact__info-item">
+            <div class="contact__info-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="contact__info-label">Telephone</span>
+              <a class="contact__info-value contact__info-link" href="tel:+41XXXXXXXX">+41 XX XXX XX XX</a>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="contact__info-item">
+            <div class="contact__info-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </div>
+            <div>
+              <span class="contact__info-label">Email</span>
+              <a class="contact__info-value contact__info-link" href="mailto:contact@ki-peinture.ch">contact@ki-peinture.ch</a>
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="contact__info-item">
+            <div class="contact__info-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <span class="contact__info-label">Adresse</span>
+              <span class="contact__info-value">Lausanne, Canton de Vaud, Suisse</span>
+            </div>
+          </div>
+
+          <!-- Hours -->
+          <div class="contact__info-item">
+            <div class="contact__info-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div>
+              <span class="contact__info-label">Horaires</span>
+              <span class="contact__info-value">Lundi - Vendredi: 07h00 - 18h00</span>
+              <span class="contact__info-value contact__info-value--sub">Samedi: Sur rendez-vous</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map placeholder -->
+        <div class="contact__map-placeholder" aria-label="Emplacement sur la carte - bientot disponible">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span class="contact__map-text">Carte interactive bientot disponible</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* =========================================================
+     CONTACT — Section
+     ========================================================= */
+  .contact {
+    padding: clamp(80px, 10vw, 140px) 24px;
+    background: var(--cream, #fdfbf8);
+    position: relative;
+  }
+
+  .contact__container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* =========================================================
+     HEADER
+     ========================================================= */
+  .contact__header {
+    text-align: center;
+    margin-bottom: clamp(48px, 6vw, 72px);
+  }
+
+  .contact__eyebrow {
+    display: block;
+    font-family: var(--font-body, 'Source Sans 3', sans-serif);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dark, #9a8558);
+    margin-bottom: 16px;
+  }
+
+  .contact__title {
+    font-family: var(--font-heading, 'Playfair Display', serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: var(--navy, #162037);
+    margin: 0;
+    line-height: 1.15;
+  }
+
+  /* =========================================================
+     GRID — two columns
+     ========================================================= */
+  .contact__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  @media (min-width: 860px) {
+    .contact__grid {
+      grid-template-columns: 55% 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+  }
+
+  /* =========================================================
+     FORM
+     ========================================================= */
+  .contact__form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .contact__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .contact__label {
+    font-family: var(--font-body, 'Source Sans 3', sans-serif);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--navy, #162037);
+  }
+
+  .contact__input {
+    font-family: var(--font-body, 'Source Sans 3', sans-serif);
+    font-size: 0.95rem;
+    color: var(--navy, #162037);
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid rgba(22, 32, 55, 0.15);
+    padding: 12px 0;
+    outline: none;
+    transition: border-color 0.3s ease;
+    border-radius: 0;
+    width: 100%;
+  }
+
+  .contact__input::placeholder {
+    color: rgba(22, 32, 55, 0.35);
+    font-weight: 300;
+  }
+
+  .contact__input:focus {
+    border-bottom-color: var(--gold, #d6c09e);
+  }
+
+  /* Select wrapper */
+  .contact__select-wrapper {
+    position: relative;
+  }
+
+  .contact__select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    padding-right: 32px;
+  }
+
+  .contact__select-icon {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light, #4a5568);
+    pointer-events: none;
+  }
+
+  /* Textarea */
+  .contact__textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+    border-bottom-width: 1.5px;
+  }
+
+  /* =========================================================
+     SUBMIT BUTTON
+     ========================================================= */
+  .contact__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--gold, #d6c09e);
+    color: var(--navy, #162037);
+    font-family: var(--font-body, 'Source Sans 3', sans-serif);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: none;
+    border-radius: 4px;
+    padding: 16px 36px;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                transform 0.15s ease,
+                box-shadow 0.3s ease;
+    width: auto;
+    align-self: flex-start;
+  }
+
+  .contact__submit:hover {
+    background: #c4ab84;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(214, 192, 158, 0.35);
+  }
+
+  .contact__submit:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  .contact__submit:focus-visible {
+    outline: 2px solid var(--gold, #d6c09e);
+    outline-offset: 4px;
+  }
+
+  .contact__submit svg {
+    transition: transform 0.3s ease;
+  }
+
+  .contact__submit:hover svg {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 600px) {
+    .contact__submit {
+      width: 100%;
+    }
+  }
+
+  /* =========================================================
+     NOTE — below submit
+     ========================================================= */
+  .contact__note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body, 'Source Sans 3', sans-serif);
+    font-size: 0.82rem;
+    color: var(--text-light, #4a5568);
+    margin: 0;
+  }
+
+  .contact__note svg {
+    flex-shrink: 0;
+    color: var(--gold-dark, #9a8558);
+  }
+
+  /* =========================================================
+     INFO COLUMN
+     ========================================================= */
+  .contact__info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-bottom: 36px;
+  }
+
+  .contact__info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .contact__info-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--white, #ffffff);
+    border-radius: 10px;
+    color: var(--navy, #162037);
+    box-shadow: 0 2px 10px rgba(22, 32, 55, 0.05);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .contact__info-item:hover .contact__info-icon {
+    background: var(--navy, #162037);
+    color: var(--gold, #d6c09e);
+  }
+
+  .contact__info-label {
+    display: block;
+    font-family: var(--font-body, 'Source Sans 3', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-dark, #9a8558);
+    margin-bottom: 4px;
+  }
+
+  .contact__info-value {
+    display: block;
+    font-family: var(--font-body, 'Source Sans 3', sans-serif);
+    font-size: 0.95rem;
+    color: var(--navy, #162037);
+    line-height: 1.5;
+  }
+
+  .contact__info-value--sub {
+    font-size: 0.88rem;
+    color: var(--text-light, #4a5568);
+    margin-top: 2px;
+  }
+
+  .contact__info-link {
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .contact__info-link:hover {
+    color: var(--gold-dark, #9a8558);
+  }
+
+  .contact__info-link:focus-visible {
+    outline: 2px solid var(--gold, #d6c09e);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* =========================================================
+     MAP PLACEHOLDER
+     ========================================================= */
+  .contact__map-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--cream-dark, #f5f0e8);
+    border: 2px dashed rgba(22, 32, 55, 0.1);
+    border-radius: 8px;
+    padding: 48px 24px;
+    color: rgba(22, 32, 55, 0.25);
+    text-align: center;
+    min-height: 200px;
+  }
+
+  .contact__map-text {
+    font-family: var(--font-body, 'Source Sans 3', sans-serif);
+    font-size: 0.85rem;
+    color: var(--text-light, #4a5568);
+    opacity: 0.6;
+  }
+
+  /* =========================================================
+     FOCUS VISIBLE — accessibility for inputs
+     ========================================================= */
+  .contact__input:focus-visible {
+    outline: none;
+    border-bottom-color: var(--gold, #d6c09e);
+  }
+
+  /* =========================================================
+     REDUCED MOTION
+     ========================================================= */
+  @media (prefers-reduced-motion: reduce) {
+    .contact__submit,
+    .contact__info-icon {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,404 @@
+---
+const testimonials = [
+  {
+    quote: "KI Peinture a completement transforme notre appartement. Un travail soigne, propre et dans les delais. Je recommande vivement!",
+    name: "Marie L.",
+    location: "Lausanne",
+    stars: 5,
+  },
+  {
+    quote: "Excellente entreprise! Ils ont refait toute la facade de notre immeuble avec un resultat impeccable. Tres professionnels.",
+    name: "Jean-Pierre D.",
+    location: "Morges",
+    stars: 5,
+  },
+  {
+    quote: "Nous avons fait appel a KI Peinture pour la decoration de notre salon. Le resultat depasse nos attentes. Merci!",
+    name: "Sophie R.",
+    location: "Pully",
+    stars: 5,
+  },
+  {
+    quote: "Rapides, efficaces et a l'ecoute. La pose du papier peint est parfaite. Un vrai plaisir de travailler avec eux.",
+    name: "Thomas M.",
+    location: "Nyon",
+    stars: 5,
+  },
+  {
+    quote: "Des artisans passionnes qui prennent le temps de bien conseiller. Notre villa est magnifique. Bravo!",
+    name: "Catherine B.",
+    location: "Vevey",
+    stars: 5,
+  },
+];
+---
+
+<section class="testimonials" id="temoignages">
+  <div class="testimonials__container">
+    <div class="testimonials__header reveal">
+      <span class="testimonials__eyebrow">Temoignages</span>
+      <h2 class="testimonials__title">Ce que disent nos clients</h2>
+    </div>
+
+    <div class="testimonials__carousel-wrapper">
+      <!-- Left fade gradient -->
+      <div class="testimonials__fade testimonials__fade--left" aria-hidden="true"></div>
+      <!-- Right fade gradient -->
+      <div class="testimonials__fade testimonials__fade--right" aria-hidden="true"></div>
+
+      <div class="testimonials__carousel reveal" id="testimonials-carousel">
+        {testimonials.map((t, i) => (
+          <article class="testimonials__card" data-index={i}>
+            <span class="testimonials__quote-mark" aria-hidden="true">&ldquo;</span>
+            <blockquote class="testimonials__text">
+              {t.quote}
+            </blockquote>
+            <p class="testimonials__stars" role="img" aria-label={`${t.stars} etoiles sur 5`}>
+              {Array.from({ length: t.stars }).map(() => (
+                <svg class="testimonials__star" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              ))}
+            </p>
+            <footer class="testimonials__author">
+              <span class="testimonials__name">{t.name}</span>
+              <span class="testimonials__location">{t.location}</span>
+            </footer>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- Scroll indicator dots -->
+    <nav class="testimonials__dots reveal" id="testimonials-dots" aria-label="Indicateurs de position">
+      {testimonials.map((_, i) => (
+        <button
+          class={`testimonials__dot ${i === 0 ? 'testimonials__dot--active' : ''}`}
+          data-index={i}
+          aria-label={`Aller au temoignage ${i + 1}`}
+        />
+      ))}
+    </nav>
+  </div>
+</section>
+
+<style>
+  /* =========================================================
+     TESTIMONIALS — Dark section
+     ========================================================= */
+  .testimonials {
+    padding: clamp(80px, 10vw, 140px) 0;
+    background: var(--navy, #162037);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Subtle decorative background pattern */
+  .testimonials::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(214, 192, 158, 0.03) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .testimonials__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* =========================================================
+     HEADER
+     ========================================================= */
+  .testimonials__header {
+    text-align: center;
+    margin-bottom: clamp(40px, 5vw, 64px);
+  }
+
+  .testimonials__eyebrow {
+    display: block;
+    font-family: var(--font-body, 'Source Sans 3', sans-serif);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold, #d6c09e);
+    margin-bottom: 16px;
+  }
+
+  .testimonials__title {
+    font-family: var(--font-heading, 'Playfair Display', serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: var(--white, #ffffff);
+    margin: 0;
+    line-height: 1.15;
+  }
+
+  /* =========================================================
+     CAROUSEL WRAPPER — fade edges
+     ========================================================= */
+  .testimonials__carousel-wrapper {
+    position: relative;
+  }
+
+  .testimonials__fade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 60px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .testimonials__fade--left {
+    left: 0;
+    background: linear-gradient(to right, var(--navy, #162037), transparent);
+  }
+
+  .testimonials__fade--right {
+    right: 0;
+    background: linear-gradient(to left, var(--navy, #162037), transparent);
+  }
+
+  /* =========================================================
+     CAROUSEL — horizontal scroll with snap
+     ========================================================= */
+  .testimonials__carousel {
+    display: flex;
+    gap: 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 40px 24px;
+
+    /* Hide scrollbar */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .testimonials__carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* =========================================================
+     CARD
+     ========================================================= */
+  .testimonials__card {
+    flex: 0 0 auto;
+    width: min(400px, 82vw);
+    background: var(--white, #ffffff);
+    border-radius: 8px;
+    padding: clamp(28px, 3vw, 40px);
+    scroll-snap-align: center;
+    position: relative;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .testimonials__card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  }
+
+  /* =========================================================
+     DECORATIVE QUOTE MARK
+     ========================================================= */
+  .testimonials__quote-mark {
+    display: block;
+    font-family: var(--font-accent, 'Cormorant Garamond', serif);
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--gold, #d6c09e);
+    margin-bottom: -8px;
+    user-select: none;
+  }
+
+  /* =========================================================
+     QUOTE TEXT
+     ========================================================= */
+  .testimonials__text {
+    font-family: var(--font-accent, 'Cormorant Garamond', serif);
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    font-style: italic;
+    color: var(--navy, #162037);
+    line-height: 1.7;
+    margin: 0 0 20px;
+    padding: 0;
+    border: none;
+  }
+
+  /* =========================================================
+     STARS
+     ========================================================= */
+  .testimonials__stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 20px;
+  }
+
+  .testimonials__star {
+    color: var(--gold, #d6c09e);
+  }
+
+  /* =========================================================
+     AUTHOR
+     ========================================================= */
+  .testimonials__author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--cream-dark, #f5f0e8);
+  }
+
+  .testimonials__name {
+    font-family: var(--font-body, 'Source Sans 3', sans-serif);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--navy, #162037);
+  }
+
+  .testimonials__location {
+    font-family: var(--font-body, 'Source Sans 3', sans-serif);
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text-light, #4a5568);
+  }
+
+  .testimonials__name::after {
+    content: '\2014';
+    margin-left: 8px;
+    color: var(--gold-dark, #9a8558);
+    font-weight: 400;
+  }
+
+  /* =========================================================
+     DOTS — scroll indicators
+     ========================================================= */
+  .testimonials__dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  .testimonials__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(214, 192, 158, 0.4);
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.3s ease,
+                border-color 0.3s ease,
+                transform 0.3s ease;
+  }
+
+  .testimonials__dot:hover {
+    border-color: var(--gold, #d6c09e);
+    transform: scale(1.2);
+  }
+
+  .testimonials__dot--active {
+    background: var(--gold, #d6c09e);
+    border-color: var(--gold, #d6c09e);
+  }
+
+  /* =========================================================
+     FOCUS VISIBLE — accessibility
+     ========================================================= */
+  .testimonials__dot:focus-visible {
+    outline: 2px solid var(--gold, #d6c09e);
+    outline-offset: 3px;
+  }
+
+  /* =========================================================
+     RESPONSIVE
+     ========================================================= */
+  @media (max-width: 600px) {
+    .testimonials__carousel {
+      padding: 8px 20px 24px;
+      gap: 16px;
+    }
+
+    .testimonials__fade {
+      width: 30px;
+    }
+  }
+
+  /* =========================================================
+     REDUCED MOTION
+     ========================================================= */
+  @media (prefers-reduced-motion: reduce) {
+    .testimonials__card {
+      transition: none;
+    }
+
+    .testimonials__dot {
+      transition: none;
+    }
+
+    .testimonials__carousel {
+      scroll-behavior: auto;
+    }
+  }
+</style>
+
+<script>
+  // =========================================================
+  // Dot navigation & scroll sync
+  // =========================================================
+  const carousel = document.getElementById('testimonials-carousel');
+  const dotsContainer = document.getElementById('testimonials-dots');
+
+  if (carousel && dotsContainer) {
+    const dots = dotsContainer.querySelectorAll('.testimonials__dot');
+    const cards = carousel.querySelectorAll('.testimonials__card');
+
+    // Click a dot => scroll to card
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const index = Number(dot.getAttribute('data-index'));
+        const target = cards[index];
+        if (target) {
+          const scrollLeft =
+            target.offsetLeft -
+            carousel.offsetLeft -
+            (carousel.clientWidth / 2 - target.clientWidth / 2);
+          carousel.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Scroll => update active dot
+    let scrollTimeout: ReturnType<typeof setTimeout>;
+    carousel.addEventListener('scroll', () => {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        const center = carousel.scrollLeft + carousel.clientWidth / 2;
+        let closest = 0;
+        let closestDist = Infinity;
+        cards.forEach((card, i) => {
+          const cardCenter = (card as HTMLElement).offsetLeft + (card as HTMLElement).clientWidth / 2 - carousel.offsetLeft;
+          const dist = Math.abs(center - cardCenter);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closest = i;
+          }
+        });
+        dots.forEach((d, i) => {
+          d.classList.toggle('testimonials__dot--active', i === closest);
+        });
+      }, 60);
+    });
+  }
+</script>

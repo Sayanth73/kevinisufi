@@ -1,0 +1,426 @@
+---
+const projects = [
+  {
+    title: "Appartement a Lausanne",
+    tag: "Peinture interieure",
+    icon: "brush",
+    gradient: "linear-gradient(135deg, #162037 0%, #1e2d4a 40%, #2a3d5c 70%, #d6c09e 100%)",
+    height: "tall",
+  },
+  {
+    title: "Villa a Morges",
+    tag: "Facade",
+    icon: "house",
+    gradient: "linear-gradient(150deg, #1e2d4a 0%, #162037 50%, #9a8558 100%)",
+    height: "short",
+  },
+  {
+    title: "Immeuble a Nyon",
+    tag: "Peinture interieure",
+    icon: "roller",
+    gradient: "linear-gradient(135deg, #9a8558 0%, #162037 60%, #1e2d4a 100%)",
+    height: "short",
+  },
+  {
+    title: "Commerce a Renens",
+    tag: "Decoration",
+    icon: "brush",
+    gradient: "linear-gradient(160deg, #162037 0%, #2a3d5c 45%, #d6c09e 100%)",
+    height: "tall",
+  },
+  {
+    title: "Facade a Vevey",
+    tag: "Facade",
+    icon: "house",
+    gradient: "linear-gradient(140deg, #1e2d4a 0%, #9a8558 50%, #162037 100%)",
+    height: "short",
+  },
+  {
+    title: "Loft a Pully",
+    tag: "Decoration",
+    icon: "roller",
+    gradient: "linear-gradient(130deg, #2a3d5c 0%, #162037 55%, #d6c09e 100%)",
+    height: "tall",
+  },
+];
+---
+
+<section class="realisations" id="realisations">
+  <div class="realisations__container">
+    <div class="realisations__header reveal">
+      <span class="realisations__eyebrow">Notre portfolio</span>
+      <h2 class="realisations__title">Nos realisations</h2>
+      <p class="realisations__subtitle">
+        Decouvrez une selection de nos projets recents a travers le Canton de Vaud.
+        Chaque realisation temoigne de notre exigence et de notre savoir-faire artisanal.
+      </p>
+    </div>
+
+    <div class="realisations__grid">
+      {projects.map((project, i) => (
+        <article
+          class={`realisations__card realisations__card--${project.height} reveal reveal-delay-${(i % 3) + 1}`}
+        >
+          <div class="realisations__card-visual" style={`background: ${project.gradient};`}>
+            {/* Decorative pattern overlay */}
+            <svg class="realisations__card-pattern" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+              <circle cx="350" cy="50" r="120" stroke="rgba(214,192,158,0.08)" stroke-width="1" />
+              <circle cx="350" cy="50" r="80" stroke="rgba(214,192,158,0.06)" stroke-width="1" />
+              <circle cx="350" cy="50" r="40" stroke="rgba(214,192,158,0.04)" stroke-width="1" />
+              <line x1="0" y1="380" x2="160" y2="220" stroke="rgba(214,192,158,0.05)" stroke-width="1" />
+              <line x1="0" y1="400" x2="200" y2="200" stroke="rgba(214,192,158,0.04)" stroke-width="1" />
+            </svg>
+
+            {/* Icon */}
+            <div class="realisations__card-icon">
+              {project.icon === "brush" && (
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M30 6l12 12-20 20H10V26z" />
+                  <path d="M24 12l12 12" />
+                  <path d="M10 38l-4 4" />
+                  <path d="M6 34c-2 2-2 6 0 8s6 2 8 0" />
+                </svg>
+              )}
+              {project.icon === "roller" && (
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="6" width="28" height="14" rx="3" />
+                  <path d="M34 13h6v4H26" />
+                  <path d="M26 17v6" />
+                  <rect x="22" y="23" width="8" height="20" rx="2" />
+                </svg>
+              )}
+              {project.icon === "house" && (
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 24l18-16 18 16" />
+                  <path d="M10 22v18h28V22" />
+                  <rect x="19" y="28" width="10" height="12" />
+                  <path d="M19 34h10" />
+                  <rect x="14" y="24" width="6" height="6" />
+                  <rect x="28" y="24" width="6" height="6" />
+                </svg>
+              )}
+            </div>
+
+            {/* Tag */}
+            <span class="realisations__card-tag">{project.tag}</span>
+
+            {/* Hover overlay with details */}
+            <div class="realisations__card-overlay">
+              <span class="realisations__card-overlay-tag">{project.tag}</span>
+              <h3 class="realisations__card-overlay-title">{project.title}</h3>
+              <span class="realisations__card-overlay-link">
+                Voir le projet
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="realisations__card-info">
+            <h3 class="realisations__card-title">{project.title}</h3>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="realisations__cta reveal">
+      <a href="#contact" class="realisations__btn">
+        Voir tous nos projets
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .realisations {
+    padding: clamp(80px, 10vw, 140px) 24px;
+    background: var(--cream);
+    position: relative;
+  }
+
+  .realisations__container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .realisations__header {
+    text-align: center;
+    margin-bottom: clamp(48px, 6vw, 80px);
+  }
+
+  .realisations__eyebrow {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 16px;
+  }
+
+  .realisations__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 20px;
+    line-height: 1.15;
+  }
+
+  .realisations__subtitle {
+    font-family: var(--font-body);
+    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+    color: var(--text-light);
+    line-height: 1.7;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  /* Masonry-like grid */
+  .realisations__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media (min-width: 600px) {
+    .realisations__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .realisations__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+  }
+
+  /* Card */
+  .realisations__card {
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 16px rgba(22, 32, 55, 0.05);
+    border: 1px solid rgba(22, 32, 55, 0.04);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+
+  .realisations__card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 20px 56px rgba(22, 32, 55, 0.12);
+  }
+
+  /* Visual area */
+  .realisations__card-visual {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .realisations__card--tall .realisations__card-visual {
+    height: 320px;
+  }
+
+  .realisations__card--short .realisations__card-visual {
+    height: 240px;
+  }
+
+  @media (min-width: 1024px) {
+    .realisations__card--tall .realisations__card-visual {
+      height: 360px;
+    }
+
+    .realisations__card--short .realisations__card-visual {
+      height: 260px;
+    }
+  }
+
+  /* SVG pattern overlay */
+  .realisations__card-pattern {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* Icon in center */
+  .realisations__card-icon {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(214, 192, 158, 0.1);
+    border: 1px solid rgba(214, 192, 158, 0.2);
+    border-radius: 50%;
+    color: rgba(214, 192, 158, 0.6);
+    z-index: 1;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                background 0.5s ease,
+                color 0.5s ease;
+  }
+
+  .realisations__card:hover .realisations__card-icon {
+    transform: scale(1.08);
+    background: rgba(214, 192, 158, 0.15);
+    color: rgba(214, 192, 158, 0.8);
+  }
+
+  .realisations__card-icon svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Tag */
+  .realisations__card-tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(22, 32, 55, 0.6);
+    backdrop-filter: blur(8px);
+    padding: 6px 14px;
+    border-radius: 100px;
+    z-index: 2;
+  }
+
+  /* Hover overlay */
+  .realisations__card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(22, 32, 55, 0) 0%,
+      rgba(22, 32, 55, 0.4) 40%,
+      rgba(22, 32, 55, 0.92) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 28px;
+    opacity: 0;
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 3;
+  }
+
+  .realisations__card:hover .realisations__card-overlay {
+    opacity: 1;
+  }
+
+  .realisations__card-overlay-tag {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .realisations__card-overlay-title {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 16px;
+    line-height: 1.3;
+  }
+
+  .realisations__card-overlay-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    transition: gap 0.3s ease;
+  }
+
+  .realisations__card:hover .realisations__card-overlay-link {
+    gap: 12px;
+  }
+
+  /* Card info below visual */
+  .realisations__card-info {
+    padding: 18px 20px;
+  }
+
+  .realisations__card-title {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  /* CTA Button */
+  .realisations__cta {
+    text-align: center;
+    margin-top: clamp(48px, 6vw, 72px);
+  }
+
+  .realisations__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    background: transparent;
+    border: 2px solid var(--gold);
+    padding: 16px 36px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.4s ease,
+                color 0.4s ease,
+                border-color 0.4s ease,
+                gap 0.3s ease;
+    cursor: pointer;
+  }
+
+  .realisations__btn:hover {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+    gap: 14px;
+  }
+
+  .realisations__btn svg {
+    transition: transform 0.3s ease;
+  }
+
+  .realisations__btn:hover svg {
+    transform: translateX(3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .realisations__card,
+    .realisations__card-icon,
+    .realisations__card-overlay,
+    .realisations__btn {
+      transition: none;
+    }
+  }
+</style>

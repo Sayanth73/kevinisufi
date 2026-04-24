@@ -1,0 +1,76 @@
+---
+const siteUrl = 'https://ki-peinture.ch';
+const siteName = 'KI Peinture SARL';
+const title = 'KI Peinture SARL | Peintre en batiment a Lausanne, Vaud';
+const description = 'KI Peinture SARL, votre artisan peintre a Lausanne. Peinture interieure et exterieure, decoration, revetements, papier peint et enduits. Devis gratuit dans tout le canton de Vaud.';
+const logoSvg = `${siteUrl}/images/logo/ki-peinture-logo.svg`;
+const logoPng = `${siteUrl}/images/logo/ki-peinture-logo-web.png`;
+const canonical = `${siteUrl}/`;
+
+const schemaData = {
+  "@context": "https://schema.org",
+  "@type": ["LocalBusiness", "HousePainter"],
+  "name": siteName,
+  "url": siteUrl,
+  "logo": logoSvg,
+  "image": logoPng,
+  "description": "Entreprise de peinture en batiment a Lausanne. Peinture interieure, exterieure, decoration, revetements, papier peint et enduits dans le canton de Vaud.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Lausanne",
+    "addressRegion": "Vaud",
+    "postalCode": "1000",
+    "addressCountry": "CH"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 46.5197,
+    "longitude": 6.6323
+  },
+  "areaServed": {
+    "@type": "State",
+    "name": "Vaud"
+  },
+  "serviceType": [
+    "Peinture interieure",
+    "Peinture exterieure",
+    "Decoration murale",
+    "Revetements",
+    "Pose de papier peint",
+    "Enduits et crepis"
+  ],
+  "priceRange": "$$",
+  "openingHours": "Mo-Fr 07:00-18:00",
+  "telephone": "+41 XX XXX XX XX",
+  "email": "contact@ki-peinture.ch"
+};
+---
+
+<!-- Core Meta Tags -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#162037" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="/images/logo/ki-peinture-logo.svg" />
+
+<!-- Open Graph -->
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="fr_CH" />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:image" content={logoPng} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={logoPng} />
+
+<!-- Schema.org JSON-LD -->
+<script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
